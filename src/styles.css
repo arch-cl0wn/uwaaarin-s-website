@@ -1,0 +1,205 @@
+@import "tailwindcss" source(none);
+
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-pink: var(--pink);
+  --color-highlight: var(--highlight);
+  --color-ink: var(--ink);
+  --font-pixel: "Silkscreen", monospace;
+  --font-dot: "DotGothic16", monospace;
+  --font-rounded: "M PLUS Rounded 1c", "Nunito", sans-serif;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+}
+
+:root {
+  --background: oklch(0.96 0.03 310);
+  --foreground: oklch(0.38 0.06 300);
+  --card: oklch(0.985 0.015 320);
+  --card-foreground: oklch(0.38 0.06 300);
+  --popover: oklch(0.985 0.015 320);
+  --popover-foreground: oklch(0.38 0.06 300);
+  --primary: oklch(0.72 0.16 305);
+  --primary-foreground: oklch(0.99 0.01 320);
+  --secondary: oklch(0.88 0.07 305);
+  --secondary-foreground: oklch(0.38 0.06 300);
+  --muted: oklch(0.93 0.04 310);
+  --muted-foreground: oklch(0.55 0.06 300);
+  --accent: oklch(0.78 0.15 305);
+  --accent-foreground: oklch(0.99 0.01 320);
+  --destructive: oklch(0.7 0.2 20);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.82 0.08 305);
+  --input: oklch(0.88 0.07 305);
+  --ring: oklch(0.72 0.16 305);
+  --pink: oklch(0.88 0.1 350);
+  --highlight: oklch(0.99 0.02 320);
+  --ink: oklch(0.38 0.06 300);
+  --radius: 0.5rem;
+}
+
+input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(91, 77, 122, 0.2);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -4px;
+  border-radius: 50%;
+  border: 2px solid #fff7ff;
+  background: #c8a2ff;
+  box-shadow: 0 0 0 2px #c8a2ff;
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(91, 77, 122, 0.2);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #fff7ff;
+  background: #c8a2ff;
+  box-shadow: 0 0 0 2px #c8a2ff;
+  cursor: pointer;
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body { 
+    background: linear-gradient(160deg, #f4e8ff 0%, #e4d1ff 50%, #ffd6f4 100%);
+    background-attachment: fixed;
+    color: var(--color-foreground);
+    font-family: var(--font-rounded);
+  }
+}
+
+/* Pixel border (multi-shadow pixelated look) */
+@utility pixel-border {
+  box-shadow:
+    0 -4px 0 0 #c8a2ff,
+    0 4px 0 0 #c8a2ff,
+    -4px 0 0 0 #c8a2ff,
+    4px 0 0 0 #c8a2ff,
+    0 0 0 4px #5b4d7a inset;
+  border-radius: 2px;
+}
+
+@utility pixel-border-pink {
+  box-shadow:
+    0 -3px 0 0 #ffd6f4,
+    0 3px 0 0 #ffd6f4,
+    -3px 0 0 0 #ffd6f4,
+    3px 0 0 0 #ffd6f4,
+    0 0 0 3px #c8a2ff inset;
+}
+
+@utility glossy {
+  background-image: linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.2) 45%, rgba(200,162,255,0.25) 100%);
+}
+
+@utility chain-link {
+  background: repeating-linear-gradient(180deg, #c8a2ff 0 4px, transparent 4px 8px);
+  width: 4px;
+}
+
+/* animations */
+@keyframes sway {
+  0%,100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+@keyframes sway-fast {
+  0%,100% { transform: rotate(-14deg); }
+  50% { transform: rotate(14deg); }
+}
+@keyframes float-up {
+  0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-10vh) translateX(40px); opacity: 0; }
+}
+@keyframes twinkle {
+  0%,100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+@keyframes wiggle {
+  0%,100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+@keyframes blink-bar {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+@keyframes scroll-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes vu-bar {
+  0% { height: 10%; }
+  100% { height: 95%; }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow { animation: spin-slow 3s linear infinite; }
+
+.animate-sway { animation: sway 3.5s ease-in-out infinite; transform-origin: top center; }
+.animate-sway-slow { animation: sway 5s ease-in-out infinite; transform-origin: top center; }
+.animate-sway-fast { animation: sway-fast 0.7s ease-in-out infinite; transform-origin: top center; }
+.animate-twinkle { animation: twinkle 2s ease-in-out infinite; }
+.animate-wiggle { animation: wiggle 2s ease-in-out infinite; }
+.animate-blink { animation: blink-bar 1.5s ease-in-out infinite; }
+.animate-marquee { animation: scroll-marquee 20s linear infinite; }
+
+@keyframes reel-blur {
+  0% { transform: translateY(-40%); filter: blur(1px); }
+  100% { transform: translateY(40%); filter: blur(1px); }
+}
+@keyframes pop-in {
+  0% { transform: translateY(8px) scale(0.9); opacity: 0; }
+  60% { transform: translateY(-2px) scale(1.03); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+.animate-reel { animation: reel-blur 0.09s linear infinite; }
+.animate-pop-in { animation: pop-in 0.35s cubic-bezier(0.2,1.3,0.5,1) both; }
