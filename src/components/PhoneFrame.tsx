@@ -979,16 +979,18 @@ function LoreView({
     height: 70,
   }}
 >
+
+  <div
+    className="pointer-events-none absolute inset-0"
+    style={{ background: "rgba(91,77,122,0.18)" }}
+  />
   <img
     src={portrait}
     alt="uwaaarin"
     className="h-full w-full object-cover"
   />
 
-  <div
-    className="pointer-events-none absolute inset-0"
-    style={{ background: "rgba(91,77,122,0.18)" }}
-  />
+  
 </div>
           <div
             className="font-dot text-[11px] leading-tight"
