@@ -817,15 +817,20 @@ function ProfileCard({ portrait }: { portrait: string }) {
       </div>
       <div className="mt-2 grid grid-cols-[110px_1fr] gap-2">
         <div
-          className="overflow-hidden rounded-md"
-          style={{ boxShadow: "inset 0 0 0 2px #5b4d7a" }}
-        >
-          <img
-            src={portrait}
-            alt="uwaaarin portrait"
-            className="block h-full w-full object-cover"
-          />
-        </div>
+  className="relative overflow-hidden rounded-md"
+  style={{ boxShadow: "inset 0 0 0 2px #5b4d7a" }}
+>
+  <img
+    src={portrait}
+    alt="uwaaarin portrait"
+    className="block h-full w-full object-cover"
+  />
+
+  <div
+    className="pointer-events-none absolute inset-0"
+    style={{ background: "rgba(91,77,122,0.18)" }}
+  />
+</div>
         <div
           className="font-dot text-[11px] leading-tight"
           style={{ color: "#5b4d7a" }}
@@ -967,19 +972,24 @@ function LoreView({
       <Widget title="lore.txt" notebook>
         <div className="flex items-start gap-2">
           <div
-            className="shrink-0 overflow-hidden rounded-md"
-            style={{
-              boxShadow: "inset 0 0 0 2px #5b4d7a",
-              width: 70,
-              height: 70,
-            }}
-          >
-            <img
-              src={portrait}
-              alt="uwaaarin"
-              className="h-full w-full object-cover"
-            />
-          </div>
+  className="relative shrink-0 overflow-hidden rounded-md"
+  style={{
+    boxShadow: "inset 0 0 0 2px #5b4d7a",
+    width: 70,
+    height: 70,
+  }}
+>
+  <img
+    src={portrait}
+    alt="uwaaarin"
+    className="h-full w-full object-cover"
+  />
+
+  <div
+    className="pointer-events-none absolute inset-0"
+    style={{ background: "rgba(91,77,122,0.18)" }}
+  />
+</div>
           <div
             className="font-dot text-[11px] leading-tight"
             style={{ color: "#5b4d7a" }}
